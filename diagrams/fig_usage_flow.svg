@@ -1,0 +1,42 @@
+<svg width="1700" height="1280" viewBox="0 0 680 512" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="680" height="512" fill="#ffffff"/>
+<defs>
+<marker id="a2" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
+<path d="M0,0 L8,4 L0,8 z" fill="#5b6b68"/>
+</marker>
+</defs>
+<g stroke="#5b6b68" stroke-width="1.6" fill="none">
+<line x1="340" y1="84" x2="340" y2="104" marker-end="url(#a2)"/>
+<line x1="340" y1="150" x2="340" y2="170" marker-end="url(#a2)"/>
+<line x1="340" y1="216" x2="340" y2="236" marker-end="url(#a2)"/>
+<line x1="340" y1="282" x2="340" y2="302" marker-end="url(#a2)"/>
+<line x1="340" y1="348" x2="340" y2="368" marker-end="url(#a2)"/>
+<line x1="340" y1="414" x2="340" y2="434" marker-end="url(#a2)"/>
+<line x1="490" y1="322" x2="541" y2="322" marker-end="url(#a2)"/>
+<line x1="543" y1="333" x2="492" y2="333" marker-end="url(#a2)"/>
+</g>
+<g fill="#eef3f2" stroke="#d8e2e0" stroke-width="1.2">
+<rect x="545" y="304" width="90" height="44"/>
+<ellipse cx="590" cy="348" rx="45" ry="8"/>
+<ellipse cx="590" cy="304" rx="45" ry="8"/>
+</g>
+<text x="590" y="330" text-anchor="middle" font-size="9.5" font-weight="600" font-family="monospace" fill="#14201e">verified_facts</text>
+<rect x="190" y="40" width="300" height="44" rx="22" fill="#d3ebe7" stroke="#0f766e" stroke-width="1.4"/>
+<text x="340" y="67" text-anchor="middle" font-size="12" font-weight="600" font-family="sans-serif" fill="#14201e">User forwards a health message</text>
+<rect x="190" y="106" width="300" height="44" rx="8" fill="#eef3f2" stroke="#d8e2e0" stroke-width="1.2"/>
+<text x="340" y="133" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#14201e">Receive via WhatsApp gateway</text>
+<rect x="190" y="172" width="300" height="44" rx="8" fill="#eef3f2" stroke="#d8e2e0" stroke-width="1.2"/>
+<text x="340" y="199" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#14201e">Parse &amp; extract text (OCR / PDF / URL)</text>
+<rect x="190" y="238" width="300" height="44" rx="8" fill="#eef3f2" stroke="#d8e2e0" stroke-width="1.2"/>
+<text x="340" y="265" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#14201e">Classify with BERT model</text>
+<rect x="190" y="304" width="300" height="44" rx="8" fill="#eef3f2" stroke="#d8e2e0" stroke-width="1.2"/>
+<text x="340" y="331" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#14201e">Retrieve evidence (RAG)</text>
+<rect x="190" y="370" width="300" height="44" rx="8" fill="#eef3f2" stroke="#d8e2e0" stroke-width="1.2"/>
+<text x="340" y="397" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#14201e">Compose reply: verdict + score + evidence</text>
+<rect x="190" y="436" width="300" height="44" rx="22" fill="#d3ebe7" stroke="#0f766e" stroke-width="1.4"/>
+<text x="340" y="463" text-anchor="middle" font-size="12" font-weight="600" font-family="sans-serif" fill="#14201e">Reply sent to user on WhatsApp</text>
+<g font-size="9.5" font-family="monospace" fill="#5b6b68">
+<text x="500" y="256" text-anchor="start">Truth Score = P(REAL) x 100</text>
+<text x="500" y="270" text-anchor="start">-&gt; REAL / FAKE / UNCERTAIN</text>
+</g>
+</svg>

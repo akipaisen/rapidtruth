@@ -1,0 +1,4 @@
+model,accuracy,macro_f1,balanced_accuracy,local_ms_accuracy,TP,FN,FP,TN
+M1,0.539,0.533,0.537,0.177,46,38,27,30
+M2,0.688,0.649,0.648,0.968,72,12,32,25
+M3,0.929,0.927,0.932,0.952,77,7,3,54

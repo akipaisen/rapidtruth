@@ -1,0 +1,37 @@
+# Secrets
+.env
+*.env.local
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+
+# Logs
+*.log
+
+# Large model weights (regenerate via ml/experiment.py / ml/train_production.py)
+*.safetensors
+*.bin
+*.pt
+*.ckpt
+ml/model_output/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Temp
+*.tmp
+~$*
+
+# Node
+node_modules/
+
+# Scratch / build docs (optional)
+*.pdf.bak

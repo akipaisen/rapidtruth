@@ -1,0 +1,278 @@
+<title>RapidTruth PSM2 — Progress & Plan</title>
+<style>
+  :root{
+    --bg:#f5f8f7; --surface:#ffffff; --surface-2:#eef3f2; --border:#d8e2e0;
+    --text:#14201e; --text-dim:#5b6b68; --accent:#0f766e; --accent-soft:#d3ebe7;
+    --good:#15803d; --good-soft:#dcf3e3; --bad:#b91c1c; --bad-soft:#fbe0e0;
+    --warn:#b45309; --warn-soft:#fbedd4;
+    --maxw:60rem;
+    --serif:Georgia,"Times New Roman",serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0e1615; --surface:#131e1c; --surface-2:#1a2725; --border:#2a3a37;
+      --text:#e6efed; --text-dim:#93a8a4; --accent:#2dd4bf; --accent-soft:#123b37;
+      --good:#4ade80; --good-soft:#123024; --bad:#f87171; --bad-soft:#3a1a1a;
+      --warn:#fbbf24; --warn-soft:#3a2a10;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0e1615; --surface:#131e1c; --surface-2:#1a2725; --border:#2a3a37;
+    --text:#e6efed; --text-dim:#93a8a4; --accent:#2dd4bf; --accent-soft:#123b37;
+    --good:#4ade80; --good-soft:#123024; --bad:#f87171; --bad-soft:#3a1a1a;
+    --warn:#fbbf24; --warn-soft:#3a2a10;
+  }
+  :root[data-theme="light"]{
+    --bg:#f5f8f7; --surface:#ffffff; --surface-2:#eef3f2; --border:#d8e2e0;
+    --text:#14201e; --text-dim:#5b6b68; --accent:#0f766e; --accent-soft:#d3ebe7;
+    --good:#15803d; --good-soft:#dcf3e3; --bad:#b91c1c; --bad-soft:#fbe0e0;
+    --warn:#b45309; --warn-soft:#fbedd4;
+  }
+  *{box-sizing:border-box}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;margin:0}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:2.5rem 1.5rem 4rem}
+  .eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 .5rem}
+  h1{font-family:var(--serif);font-weight:700;font-size:clamp(2rem,5vw,2.9rem);line-height:1.1;margin:0 0 .6rem;text-wrap:balance}
+  h2{font-family:var(--serif);font-size:1.5rem;margin:0 0 .2rem;text-wrap:balance}
+  h3{font-size:1rem;margin:1.4rem 0 .4rem;letter-spacing:.01em}
+  p{margin:.5rem 0}
+  .lede{font-size:1.12rem;color:var(--text-dim);max-width:44ch}
+  header .lede{max-width:52ch}
+  section{border-top:1px solid var(--border);padding-top:2rem;margin-top:2.6rem}
+  .sec-head{margin-bottom:1.1rem}
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.4rem 0 0}
+  .chip{display:inline-flex;align-items:center;gap:.4rem;font-size:.82rem;font-weight:600;
+    padding:.32rem .7rem;border-radius:999px;border:1px solid var(--border);background:var(--surface)}
+  .chip .dot{width:.5rem;height:.5rem;border-radius:50%}
+  .dot.g{background:var(--good)} .dot.a{background:var(--warn)} .dot.t{background:var(--accent)}
+  table{width:100%;border-collapse:collapse;font-size:.92rem;margin:.6rem 0}
+  .scroll{overflow-x:auto}
+  th,td{text-align:left;padding:.6rem .7rem;border-bottom:1px solid var(--border)}
+  th{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-dim);font-weight:700}
+  td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+  tr.hi td{background:var(--accent-soft);font-weight:600}
+  .callout{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--accent);
+    border-radius:8px;padding:1rem 1.2rem;margin:1.2rem 0}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr}}
+  .cm{display:grid;grid-template-columns:auto 1fr 1fr;gap:.4rem;font-size:.85rem;max-width:26rem}
+  .cm .cell{border-radius:6px;padding:.7rem;text-align:center}
+  .cm .lab{color:var(--text-dim);display:flex;align-items:center;justify-content:center;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;text-align:center}
+  .cm .tp{background:var(--good-soft)} .cm .tn{background:var(--good-soft)}
+  .cm .fn{background:var(--bad-soft)} .cm .fp{background:var(--warn-soft)}
+  .cm b{display:block;font-family:var(--mono);font-size:1.25rem}
+  .fig{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.2rem;margin:1rem 0}
+  .fig figcaption{font-size:.82rem;color:var(--text-dim);margin-top:.6rem;text-align:center}
+  ul.clean{list-style:none;padding:0;margin:.6rem 0}
+  ul.clean li{padding:.4rem 0 .4rem 1.6rem;position:relative;border-bottom:1px solid var(--border)}
+  ul.clean li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
+  ul.todo li::before{content:"○";color:var(--text-dim)}
+  .foot{margin-top:3rem;font-size:.82rem;color:var(--text-dim);text-align:center}
+  strong.k{color:var(--accent)}
+  /* flowchart */
+  .fc-node{fill:var(--surface-2);stroke:var(--border);stroke-width:1.2}
+  .fc-term{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4}
+  .fc-t{fill:var(--text)}
+  .fc-anno{fill:var(--text-dim)}
+  .fc-line{stroke:var(--text-dim);stroke-width:1.6;fill:none}
+</style>
+
+<div class="wrap">
+<header>
+  <p class="eyebrow">RapidTruth · Final Year Project (PSM 2)</p>
+  <h1>Detecting Malaysian health misinformation on WhatsApp</h1>
+  <p class="lede">A progress summary and plan for PSM 2 — what the system does now, the dataset experiment that proves local data matters, and what comes next.</p>
+  <div class="chips">
+    <span class="chip"><span class="dot g"></span>Best model: 92.9% accuracy</span>
+    <span class="chip"><span class="dot t"></span>Live on WhatsApp (test mode)</span>
+    <span class="chip"><span class="dot a"></span>Public deployment: pending Meta approval</span>
+  </div>
+</header>
+
+<section>
+  <div class="sec-head">
+    <p class="eyebrow">The question</p>
+    <h2>Does local data actually help?</h2>
+  </div>
+  <p>The PSM 1 prototype was trained mainly on <strong>CoAID</strong>, a US, English, COVID-centric dataset. It struggled with the misinformation that actually spreads on Malaysian WhatsApp — Malay-language herbal cures, local vaccine rumours, viral hoaxes.</p>
+  <div class="callout">
+    <strong>Hypothesis:</strong> Supplementing a global dataset with locally-sourced Malaysian data will substantially improve detection of Malaysian health misinformation.
+  </div>
+  <p>To test this we built a tagged dataset from three sources and trained three otherwise-identical models on different slices of it.</p>
+</section>
+
+<section>
+  <div class="sec-head">
+    <p class="eyebrow">Dataset</p>
+    <h2>Three sources, 937 verified claims</h2>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th>Source</th><th>What it is</th><th>Language</th><th>Labels</th><th class="num">Rows</th></tr></thead>
+    <tbody>
+      <tr><td>CoAID</td><td>Global fact-check corpus (US)</td><td>English</td><td>Fake + Real</td><td class="num">400</td></tr>
+      <tr><td>Sebenarnya.my</td><td>Official Malaysian govt fact-check portal</td><td>Malay</td><td>Fake only</td><td class="num">250</td></tr>
+      <tr><td>Curated</td><td>Hand-written, source-verified claims</td><td>Malay + English</td><td>Fake + Real</td><td class="num">287</td></tr>
+      <tr class="hi"><td>Total</td><td>Tagged by source &amp; language</td><td>460 MY / 393 EN</td><td>560 Fake / 377 Real</td><td class="num">937</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>How the Malaysian data was collected</h3>
+  <p>Malay hoaxes were pulled from <strong>Sebenarnya.my</strong> — the Malaysian government's official debunking portal — automatically and reproducibly via its public API, taking only posts the portal itself tags <em>PALSU</em> (false). Critically, the verdict phrasing is <strong>stripped</strong>: a title like <em>"Dakwaan Vaksin Mempunyai Cip ID Adalah Tidak Benar"</em> becomes just the claim <em>"Vaksin Mempunyai Cip ID"</em> — so the model learns the claim, not the giveaway phrase "Adalah Tidak Benar."</p>
+  <p>Verified <strong>true</strong> claims were curated by hand, each checked against WHO, Kementerian Kesihatan Malaysia (KKM), or CDC guidance, and spread across nutrition, chronic disease, vaccination, maternal health and more — Malay-heavy by design to match the target audience.</p>
+</section>
+
+<section>
+  <div class="sec-head">
+    <p class="eyebrow">Experiment</p>
+    <h2>Three models, one fair test</h2>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th>Model</th><th>Trained on</th><th class="num">Rows</th><th>Represents</th></tr></thead>
+    <tbody>
+      <tr><td><strong>M1</strong></td><td>CoAID only</td><td class="num">400</td><td>Global / off-the-shelf</td></tr>
+      <tr><td><strong>M2</strong></td><td>Curated + Sebenarnya</td><td class="num">537</td><td>Local only</td></tr>
+      <tr class="hi"><td><strong>M3</strong></td><td>CoAID + local (all)</td><td class="num">937</td><td>Combined</td></tr>
+    </tbody>
+  </table></div>
+  <p>All three use the same architecture (multilingual BERT) and hyperparameters — <strong>only the training data differs</strong>, which isolates the effect of adding local data. Fairness controls:</p>
+  <ul class="clean">
+    <li><strong>No data leakage</strong> — the dataset is de-duplicated, one shared test set is hidden from all three models, and the code asserts train/test never overlap</li>
+    <li><strong>Class-weighted training</strong> — so a model can't win by just guessing "fake"</li>
+    <li><strong>Imbalance-robust metrics</strong> — macro-F1 and balanced accuracy reported alongside raw accuracy</li>
+  </ul>
+</section>
+
+<section>
+  <div class="sec-head">
+    <p class="eyebrow">Results</p>
+    <h2>Local data lifts accuracy from 54% to 93%</h2>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th>Model</th><th class="num">Accuracy</th><th class="num">Macro-F1</th><th class="num">Balanced acc.</th><th class="num">Malay-only acc.</th></tr></thead>
+    <tbody>
+      <tr><td>M1 — CoAID only</td><td class="num">53.9%</td><td class="num">0.533</td><td class="num">0.537</td><td class="num">17.7%</td></tr>
+      <tr><td>M2 — Local only</td><td class="num">68.8%</td><td class="num">0.649</td><td class="num">0.648</td><td class="num">96.8%</td></tr>
+      <tr class="hi"><td>M3 — Combined</td><td class="num">92.9%</td><td class="num">0.927</td><td class="num">0.932</td><td class="num">95.2%</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="grid2">
+    <div>
+      <h3>What the numbers say</h3>
+      <p>The global-only model (M1) memorised CoAID but scored just <strong>17.7% on Malay claims</strong> — a clear domain mismatch. Local data alone (M2) fixed the Malay problem but over-flagged real claims. Combining both (M3) is decisively best.</p>
+    </div>
+    <div>
+      <h3>M3 confusion matrix</h3>
+      <div class="cm">
+        <div class="lab"></div><div class="lab">Pred. Fake</div><div class="lab">Pred. Real</div>
+        <div class="lab">Actual&nbsp;Fake</div><div class="cell tp"><b>77</b>caught</div><div class="cell fn"><b>7</b>missed</div>
+        <div class="lab">Actual&nbsp;Real</div><div class="cell fp"><b>3</b>false alarm</div><div class="cell tn"><b>54</b>correct</div>
+      </div>
+      <p style="font-size:.85rem;color:var(--text-dim);margin-top:.6rem">Fake precision <strong>0.96</strong> · Fake recall <strong>0.92</strong></p>
+    </div>
+  </div>
+  <div class="callout">
+    <strong>Finding:</strong> Adding locally-sourced Malaysian data (Sebenarnya.my + curated bilingual claims) to a global corpus improves health-misinformation detection from <strong class="k">54% → 93% overall</strong> and from <strong class="k">18% → 95% on Malay-language claims</strong>.
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <p class="eyebrow">How it works</p>
+    <h2>From a forwarded message to a verdict</h2>
+  </div>
+  <figure class="fig">
+  <svg width="100%" viewBox="0 0 680 512" role="img" xmlns="http://www.w3.org/2000/svg">
+    <title>RapidTruth message-handling flowchart</title>
+    <desc>A user forwards a health message via WhatsApp; the bot parses it, classifies it with BERT to produce a Truth Score and verdict, retrieves evidence from the verified-facts database, composes a reply, and sends the result back to the user.</desc>
+    <defs>
+      <marker id="a2" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
+        <path d="M0,0 L8,4 L0,8 z" fill="var(--text-dim)"/>
+      </marker>
+    </defs>
+    <g class="fc-line">
+      <line x1="340" y1="84" x2="340" y2="104" marker-end="url(#a2)"/>
+      <line x1="340" y1="150" x2="340" y2="170" marker-end="url(#a2)"/>
+      <line x1="340" y1="216" x2="340" y2="236" marker-end="url(#a2)"/>
+      <line x1="340" y1="282" x2="340" y2="302" marker-end="url(#a2)"/>
+      <line x1="340" y1="348" x2="340" y2="368" marker-end="url(#a2)"/>
+      <line x1="340" y1="414" x2="340" y2="434" marker-end="url(#a2)"/>
+      <line x1="490" y1="322" x2="541" y2="322" marker-end="url(#a2)"/>
+      <line x1="543" y1="333" x2="492" y2="333" marker-end="url(#a2)"/>
+    </g>
+    <g>
+      <rect class="fc-node" x="545" y="304" width="90" height="44"/>
+      <ellipse class="fc-node" cx="590" cy="348" rx="45" ry="8"/>
+      <ellipse class="fc-node" cx="590" cy="304" rx="45" ry="8"/>
+      <text class="fc-t" x="590" y="330" text-anchor="middle" font-size="9.5" font-weight="600" font-family="ui-monospace,monospace">verified_facts</text>
+    </g>
+    <rect class="fc-term" x="190" y="40" width="300" height="44" rx="22"/>
+    <text class="fc-t" x="340" y="67" text-anchor="middle" font-size="12" font-weight="600">User forwards a health message</text>
+    <rect class="fc-node" x="190" y="106" width="300" height="44" rx="8"/>
+    <text class="fc-t" x="340" y="133" text-anchor="middle" font-size="12">Receive via WhatsApp gateway</text>
+    <rect class="fc-node" x="190" y="172" width="300" height="44" rx="8"/>
+    <text class="fc-t" x="340" y="199" text-anchor="middle" font-size="12">Parse &amp; extract text (OCR / PDF / URL)</text>
+    <rect class="fc-node" x="190" y="238" width="300" height="44" rx="8"/>
+    <text class="fc-t" x="340" y="265" text-anchor="middle" font-size="12">Classify with BERT model</text>
+    <rect class="fc-node" x="190" y="304" width="300" height="44" rx="8"/>
+    <text class="fc-t" x="340" y="331" text-anchor="middle" font-size="12">Retrieve evidence (RAG)</text>
+    <rect class="fc-node" x="190" y="370" width="300" height="44" rx="8"/>
+    <text class="fc-t" x="340" y="397" text-anchor="middle" font-size="12">Compose reply: verdict + score + evidence</text>
+    <rect class="fc-term" x="190" y="436" width="300" height="44" rx="22"/>
+    <text class="fc-t" x="340" y="463" text-anchor="middle" font-size="12" font-weight="600">Reply sent to user on WhatsApp</text>
+    <g font-size="9.5" font-family="ui-monospace,monospace">
+      <text class="fc-anno" x="500" y="256" text-anchor="start">Truth Score = P(REAL) × 100</text>
+      <text class="fc-anno" x="500" y="270" text-anchor="start">→ REAL / FAKE / UNCERTAIN</text>
+    </g>
+  </svg>
+  <figcaption>Figure 1 — RapidTruth message-handling flow. Anyone with a phone can forward a message; parsing handles text, images (OCR), PDFs and links.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <div class="sec-head">
+    <p class="eyebrow">Evaluation plan</p>
+    <h2>User study (n = 10)</h2>
+  </div>
+  <p>A live comparison of the global vs combined model with real users:</p>
+  <ul class="clean">
+    <li><strong>5 participants on M1</strong> (global) vs <strong>5 on M3</strong> (combined) — measuring whether local data makes the answers feel more accurate</li>
+    <li>Each participant tests all four input types: <strong>text, image, PDF, link</strong></li>
+    <li>Post-test questionnaire (1–5 scale): UI/UX, perceived accuracy, trust, ease of use, usefulness of evidence</li>
+  </ul>
+</section>
+
+<section>
+  <div class="sec-head">
+    <p class="eyebrow">Status &amp; next steps</p>
+    <h2>Where things stand</h2>
+  </div>
+  <div class="grid2">
+    <div>
+      <h3>Done</h3>
+      <ul class="clean">
+        <li>Working system: WhatsApp bot, BERT, RAG, virality check</li>
+        <li>Local dataset built (937 rows, Sebenarnya + curated)</li>
+        <li>Three-model experiment run — 93% best model</li>
+        <li>Live on a dedicated number (test mode)</li>
+      </ul>
+    </div>
+    <div>
+      <h3>To do</h3>
+      <ul class="clean todo">
+        <li>Public deployment via WhatsApp Business Cloud API</li>
+        <li>Clear Meta business-verification restriction</li>
+        <li>Run the 10-person user study</li>
+        <li>Write dataset, evaluation &amp; setup chapters</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout">
+    <strong>Known blocker:</strong> the new Meta business portfolio was auto-flagged "prohibited from advertising, including claiming apps," which blocks Cloud API setup. A review request has been raised — a common false-flag on new accounts, cleared by business verification.
+  </div>
+</section>
+
+<p class="foot">RapidTruth · PSM 2 working summary · prepared for supervisor review · draft, July 2026</p>
+</div>
