@@ -107,8 +107,9 @@ tests/      functional test cases for the classifier and RAG
 
 ## Credits
 
-- **Author:** Hazmie Lutfy Bin Sazalee (B032410836) — Bachelor of Artificial Intelligence (BAXI),
-  Faculty of Artificial Intelligence and Cyber Security (FAIX), Universiti Teknikal Malaysia Melaka (UTeM).
+- **Author:** Hazmie Lutfy Bin Sazalee — Bachelor of Computer Science (Artificial Intelligence) with
+  Honours, Faculty of Artificial Intelligence and Cyber Security (FAIX), Universiti Teknikal Malaysia
+  Melaka (UTeM).
 - **Supervisor:** Ts. Dr. Sazalinsyah Bin Razali.
 
 This was developed as an individual Final Year Project (Projek Sarjana Muda). The author built the
