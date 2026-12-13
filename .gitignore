@@ -35,3 +35,12 @@ node_modules/
 
 # Scratch / build docs (optional)
 *.pdf.bak
+
+# Personal / tooling / build artifacts (not part of the product)
+.claude/
+tools/
+report_png/
+slide_png/
+package.json
+package-lock.json
+*.bak.yml
